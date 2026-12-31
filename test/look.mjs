@@ -6,7 +6,7 @@ const server = http.createServer((q, r) => { const f = path.join(root, decodeURI
 const b = await chromium.launch({ executablePath: process.env.CHROME, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--use-mock-keychain', '--password-store=basic'] }), p = await b.newPage({ viewport: { width: 1280, height: 800 } }), errors = []
 p.on('pageerror', e => errors.push(e.message)); p.on('console', m => ['error', 'warning'].includes(m.type()) && errors.push(m.text()))
 await p.goto(`http://localhost:${server.address().port}/demo/plain.html?fx=${fx}${query}`); await p.waitForFunction(() => document.body.dataset.ready, null, { timeout: 15000 }); await p.waitForTimeout(1500)
-const shots = [], left = () => p.evaluate(() => [document.documentElement.className, document.querySelectorAll('[data-theme-fx]').length])
+const shots = [], left = () => p.evaluate(() => [document.documentElement.className || document.documentElement.dataset.theme || 'light', document.querySelectorAll('[data-theme-fx]').length])
 for (const way of ['dark', 'light']) {
   await p.evaluate(() => { globalThis.F = []; let l = performance.now(); const f = t => { F.push(t - l); l = t; if (F.length < 260) requestAnimationFrame(f) }; requestAnimationFrame(f) })
   await p.click('#theme'); const t0 = Date.now(); for (let i = 0; i < 8; i++) { await p.waitForTimeout(Math.max(0, i * 330 + 60 - (Date.now() - t0))); shots.push(await p.screenshot({ type: 'jpeg', quality: 70, scale: 'css' })) }

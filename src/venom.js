@@ -229,9 +229,9 @@ function finish(me, arrived) {
     void document.documentElement.offsetWidth;
     requestAnimationFrame(() => requestAnimationFrame(() => {
       still.remove();
-      if (!now) canvas.style.display = "none";
+      if (!now) canvas.remove();
     }));
-  } else canvas.style.display = "none";
+  } else canvas.remove();
   me.done?.();
   soon(300);
 }

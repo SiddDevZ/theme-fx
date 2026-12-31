@@ -4,7 +4,7 @@
 <title>theme-fx on a plain page</title>
 <style>
   :root { --bg: #fffdf8; --ink: #1c1a17; --soft: #6d675d; }
-  .dark { --bg: #10131a; --ink: #eef1f6; --soft: #98a1b0; }
+  .dark, [data-theme=dark] { --bg: #10131a; --ink: #eef1f6; --soft: #98a1b0; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 Georgia, serif; }
   main { max-width: 640px; margin: 90px auto; padding: 0 24px; }
   h1 { font-size: 44px; line-height: 1.1; margin: 0 0 18px; } p, li { color: var(--soft); } h2 { margin-top: 40px; }
@@ -22,10 +22,11 @@
 </main>
 <script type="module">
   import { themeSwitch } from "../src/index.js";
-  const name = new URLSearchParams(location.search).get("fx") || "venom";
+  const ask = new URLSearchParams(location.search);
+  const name = ask.get("fx") || "venom";
   const { default: effect } = await import(`../src/${name}.js`);
-  window.fx = themeSwitch("#theme", { effect });
-  await effect.warm?.();
+  window.fx = themeSwitch("#theme", { effect, attribute: ask.get("attribute") || "class" });
+  await Promise.resolve(effect.warm?.()).catch(() => {});
   document.body.dataset.ready = 1;
 </script>
 </html>

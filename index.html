@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>theme-fx</title>
+<meta name="description" content="Dark mode switches that go way too far. Free, for your own site.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..600&display=swap">
+<script>if ((localStorage.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark") document.documentElement.classList.add("dark")</script>
+<style>
+  :root { --bg: #ffffff; --ink: #0b0b0c; --soft: #6b6b70; --line: #e4e4e7; --code: #f5f5f6; }
+  .dark { --bg: #09090a; --ink: #f6f6f7; --soft: #9a9aa1; --line: #26262a; --code: #141416; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 "Bricolage Grotesque", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  header, main, footer { max-width: 1240px; margin: 0 auto; padding: 0 36px; }
+  header { display: flex; align-items: center; justify-content: space-between; height: 88px; }
+  header nav { display: flex; align-items: center; gap: 24px; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
+  #theme { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; transition: scale .16s cubic-bezier(.22, 1, .36, 1); }
+  #theme:active { scale: .9; }
+  #theme svg { width: 22px; height: 22px; } .sun, .dark .moon { display: none; } .dark .sun { display: block; }
+  .say { max-width: 20ch; margin: 26px 0 44px; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.2; letter-spacing: -.015em; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { border-top: 1px solid var(--line); } li:last-child { border-bottom: 1px solid var(--line); }
+  .fx { display: grid; overflow: clip; overflow-clip-margin: 24px; grid-template-columns: 1fr minmax(0, 300px); align-items: center; width: 100%; padding: 6px 0 14px; }
+  .fx b { font-size: clamp(68px, 13.2vw, 184px); font-weight: 500; font-stretch: 75%; line-height: .98; letter-spacing: -.018em; transition: translate .4s cubic-bezier(.22, 1, .36, 1); }
+  .fx span { color: var(--soft); }
+  @media (hover: hover) { .fx:hover b { translate: 18px 0; } }
+  .fx:active b { translate: 10px 0; transition-duration: .1s; }
+  section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 48px; padding: 72px 0 0; }
+  h2 { margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -.02em; line-height: 1.25; }
+  section p { margin: 0 0 16px; max-width: 58ch; color: var(--soft); }
+  pre { margin: 0 0 20px; padding: 20px 22px; overflow: auto; background: var(--code); border-radius: 10px; font: 14px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em; } pre code { font-size: inherit; }
+  footer { display: flex; justify-content: space-between; gap: 24px; padding-top: 88px; padding-bottom: 44px; color: var(--soft); }
+  @media (max-width: 720px) { header, main, footer { padding-left: 20px; padding-right: 20px; } .fx { grid-template-columns: 1fr; padding: 8px 0 18px; } section { grid-template-columns: minmax(0, 1fr); padding-top: 56px; } footer { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<header>
+  <strong style="font-weight:600;letter-spacing:-.02em;font-size:20px">theme-fx</strong>
+  <nav>
+    <a href="https://github.com/SiddDevZ/theme-fx">GitHub</a>
+    <button id="theme" aria-label="Switch theme">
+      <svg class="moon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M233.5 137.3a12 12 0 0 0-12-3A84.1 84.1 0 0 1 121.7 34.5a12 12 0 0 0-15-15A108.8 108.8 0 0 0 49 58.9 108 108 0 0 0 200.1 210a108.8 108.8 0 0 0 39.4-57.7 12 12 0 0 0-6-15Z"/></svg>
+      <svg class="sun" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" aria-hidden="true"><circle cx="128" cy="128" r="52"/><path d="M128 36V24M63 63l-9-9M36 128H24M63 193l-9 9M128 220v12M193 193l9 9M220 128h12M193 63l9-9"/></svg>
+    </button>
+  </nav>
+</header>
+<main>
+  <p class="say">Dark mode switches that go way too far. Click a name.</p>
+  <ol>
+    <li><button class="fx" data-fx="venom"><b>Venom</b><span>Grabs the words off your page and eats them.</span></button></li>
+    <li><button class="fx" data-fx="cat"><b>Cat</b><span>Walks past. Takes its time. Very happy about it.</span></button></li>
+    <li><button class="fx" data-fx="rip"><b>Rip</b><span>Your page is cloth. Something behind it wants out.</span></button></li>
+    <li><button class="fx" data-fx="popcorn"><b>Popcorn</b><span>Popcorn for light, blackberries for dark.</span></button></li>
+  </ol>
+  <section>
+    <h2>Put one on your site</h2>
+    <div>
+      <pre><code>npm install github:SiddDevZ/theme-fx</code></pre>
+      <pre><code>import { themeSwitch } from "theme-fx";
+import venom from "theme-fx/venom";
+
+themeSwitch("#theme", { effect: venom });</code></pre>
+      <p>That is all of it. It puts <code>.dark</code> on <code>&lt;html&gt;</code>, remembers the choice, and reads your own colours, fonts and words from the page.</p>
+      <p>No dependencies. An effect you do not import is not downloaded. People who asked their computer for less motion just get a normal switch.</p>
+      <p><a href="https://github.com/SiddDevZ/theme-fx#readme">React, Next.js and data-theme</a></p>
+    </div>
+  </section>
+</main>
+<footer><span>Free, MIT licence</span><a href="https://x.com/buildwithsid">@buildwithsid</a></footer>
+<script type="module">
+  import { themeSwitch } from "./src/index.js";
+  const all = Object.fromEntries(await Promise.all(["venom", "cat", "rip", "popcorn"].map(async (id) => [id, (await import(`./src/${id}.js`)).default])));
+  const fx = themeSwitch("#theme, .fx", { effect: all.venom });
+  let on = "venom";
+  const pick = (e) => {
+    const id = e.target.closest?.(".fx")?.dataset.fx;
+    if (id && id !== on) fx.use(all[(on = id)]);
+  };
+  for (const type of ["pointerover", "focusin"]) document.addEventListener(type, pick);
+  for (const one of Object.values(all)) await one.warm?.();
+  document.body.dataset.ready = 1;
+</script>
+</body>
+</html>
