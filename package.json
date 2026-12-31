@@ -7,12 +7,24 @@
   "repository": "github:SiddDevZ/theme-fx",
   "sideEffects": false,
   "exports": {
-    ".": "./src/index.js",
-    "./venom": "./src/venom.js",
-    "./cat": "./src/cat.js",
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./venom": {
+      "types": "./src/effect.d.ts",
+      "default": "./src/venom.js"
+    },
+    "./cat": {
+      "types": "./src/effect.d.ts",
+      "default": "./src/cat.js"
+    },
     "./assets/*": "./assets/*"
   },
-  "files": ["src", "assets"],
+  "files": [
+    "src",
+    "assets"
+  ],
   "scripts": {
     "dev": "python3 -m http.server 4173"
   }

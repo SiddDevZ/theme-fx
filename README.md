@@ -30,6 +30,12 @@ import venom from "theme-fx/venom"; // or theme-fx/cat
 themeSwitch("#theme", { effect: venom });
 ```
 
+It bursts out of your button. Want it from somewhere else? Say where:
+
+```js
+themeSwitch("#theme", { effect: venom, from: "top right" });
+```
+
 It puts `.dark` on `<html>` and remembers the choice in `localStorage.theme`.
 
 To start in the right theme without a flash, put this in your `<head>`:
@@ -83,10 +89,11 @@ export function ThemeButton() {
 | | |
 |---|---|
 | `effect` | the effect to play |
+| `from` | where it bursts out: `"top right"`, `"top left"`, `"bottom right"`, `"bottom left"`, `"center"`, `[x, y]`, an element or a selector. Your button by default |
 | `attribute` | `"class"` (default) uses `.dark`. `"data-theme"` sets `data-theme="dark"` |
 | `flip` | change the theme yourself: `(dark) => {}` |
 
-`themeSwitch` returns `{ play, use(effect), destroy }`.
+`themeSwitch` returns `{ play(from), use(effect), destroy }`.
 
 ## Good to know
 

@@ -20,10 +20,10 @@
   a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
   header, main, footer { max-width: 1240px; margin: 0 auto; padding: 0 36px; }
   header { display: flex; align-items: center; justify-content: space-between; height: 88px; }
-  header nav { display: flex; align-items: center; gap: 24px; }
+  header nav { margin-right: 56px; }
   button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
   :focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
-  #theme { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; transition: scale .16s cubic-bezier(.22, 1, .36, 1); }
+  #theme { position: fixed; z-index: 2; top: 22px; right: max(8px, calc((100vw - 1240px) / 2 + 24px)); display: grid; place-items: center; width: 44px; height: 44px; transition: scale .16s cubic-bezier(.22, 1, .36, 1); }
   #theme:active { scale: .9; }
   #theme svg { width: 22px; height: 22px; } .sun, .dark .moon { display: none; } .dark .sun { display: block; }
   .say { max-width: 20ch; margin: 26px 0 44px; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.2; letter-spacing: -.015em; }
@@ -68,6 +68,7 @@
 import venom from "theme-fx/venom";
 
 themeSwitch("#theme", { effect: venom });</code></pre>
+      <p>It bursts out of your button. Add <code>from: "top left"</code>, <code>"center"</code> or any spot you like to change that.</p>
       <p>That is all of it. It puts <code>.dark</code> on <code>&lt;html&gt;</code>, remembers the choice, and reads your own colours, fonts and words from the page.</p>
       <p>No dependencies. An effect you do not import is not downloaded. People who asked their computer for less motion just get a normal switch.</p>
       <p><a href="https://github.com/SiddDevZ/theme-fx#readme">React, Next.js and data-theme</a></p>
@@ -78,13 +79,15 @@ themeSwitch("#theme", { effect: venom });</code></pre>
 <script type="module">
   import { themeSwitch } from "./src/index.js";
   const all = Object.fromEntries(await Promise.all(["venom", "cat"].map(async (id) => [id, (await import(`./src/${id}.js`)).default])));
-  const fx = themeSwitch("#theme, .fx", { effect: all.venom });
+  const fx = themeSwitch("#theme", { effect: all.venom });
   let on = "venom";
   const pick = (e) => {
     const id = e.target.closest?.(".fx")?.dataset.fx;
     if (id && id !== on) fx.use(all[(on = id)]);
   };
-  for (const type of ["pointerover", "focusin"]) document.addEventListener(type, pick);
+  for (const type of ["pointerover", "focusin", "click"]) document.addEventListener(type, pick);
+  // the names are only a remote, everything comes out of the button in the corner
+  document.addEventListener("click", (e) => e.target.closest(".fx") && fx.play());
   for (const one of Object.values(all)) await one.warm?.();
   document.body.dataset.ready = 1;
 </script>

@@ -1,5 +1,5 @@
 // what the effects need to know about the site they run on
-const site = { button: null, attribute: "class" };
+const site = { button: null, attribute: "class", from: null };
 
 export function setSite(options) {
   Object.assign(site, options);
@@ -21,6 +21,26 @@ export function isDark(root = document.documentElement) {
 export const buttons = () => (typeof site.button === "string" ? [...document.querySelectorAll(site.button)] : site.button ? [site.button] : []);
 export const pressed = (target) => buttons().find((b) => b.contains(target)) || null;
 export const seenButton = () => buttons().find((b) => b.getClientRects().length) || null;
+
+const middle = (el) => {
+  const b = el.getBoundingClientRect();
+  return [b.x + b.width / 2, b.y + b.height / 2];
+};
+
+// where an effect bursts out: "top right", [x, y], an element or a selector. the button when nothing is said
+const SIDE = /^(top|bottom|left|right|center)( (left|right))?$/;
+export function origin(button, from = site.from) {
+  const w = document.documentElement.clientWidth;
+  const h = innerHeight;
+  if (Array.isArray(from)) return from;
+  if (typeof from === "string" && SIDE.test(from)) {
+    const x = from.includes("left") ? 36 : from.includes("right") ? w - 36 : w / 2;
+    const y = from.includes("top") ? 36 : from.includes("bottom") ? h - 36 : h / 2;
+    return [x, y];
+  }
+  const el = (typeof from === "string" ? document.querySelector(from) : from) || button || seenButton();
+  return el ? middle(el) : [w - 36, 36];
+}
 
 const clearColour = (c) => c === "transparent" || /[,/]\s*0\)$/.test(c);
 

@@ -1,7 +1,7 @@
 import { clamp, lerp, noise } from "./gl.js";
 import { capturePage, warmCapture } from "./capture.js";
 import { rng } from "./live.js";
-import { ground, isDark, pressed, seenButton } from "./page.js";
+import { ground, isDark, origin, pressed, seenButton } from "./page.js";
 import { pieces } from "./words.js";
 import { RAYS, bend, blob, clear, fit, paint, patch, point, stage, strip } from "./venom-gl.js";
 
@@ -606,10 +606,6 @@ function claws(s, me, g, on) {
 
 // ---- the button ----
 
-const middle = (el) => {
-  const b = el.getBoundingClientRect();
-  return [b.x + b.width / 2, b.y + b.height / 2];
-};
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let listening = false;
@@ -624,7 +620,7 @@ function listen() {
   document.addEventListener("pointerdown", (e) => {
     const el = picked && !now && !calm() && !isDark() && e.button === 0 && pressed(e.target);
     if (!el) return;
-    begin({ origin: middle(el), toDark: true, flip: () => {}, peek: true });
+    begin({ origin: origin(el), toDark: true, flip: () => {}, peek: true });
     const me = now;
     const up = () => {
       window.removeEventListener("pointerup", up);
