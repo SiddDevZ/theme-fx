@@ -2,9 +2,9 @@
 
 Dark mode switches that go way too far.
 
-**[Try them here](https://siddevz.github.io/theme-fx/)**
+**[Try them here](https://sidddevz.github.io/theme-fx/)**
 
-![Black goo tearing the words off a web page](.github/venom.jpg)
+[![Black goo tears the words off a page and dark mode is underneath, then a white cat walks past and brings light mode back](.github/demo.webp)](https://sidddevz.github.io/theme-fx/)
 
 | | |
 |---|---|
