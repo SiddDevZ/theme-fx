@@ -2,6 +2,8 @@
 
 Dark mode switches that go way too far.
 
+**[Try them here](https://siddevz.github.io/theme-fx/)**
+
 ![Black goo tearing the words off a web page](.github/venom.jpg)
 
 | | |
