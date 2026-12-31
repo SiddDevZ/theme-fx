@@ -1,0 +1,19 @@
+{
+  "name": "theme-fx",
+  "version": "0.1.0",
+  "description": "Dark mode switches that go way too far",
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:SiddDevZ/theme-fx",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.js",
+    "./venom": "./src/venom.js",
+    "./cat": "./src/cat.js",
+    "./assets/*": "./assets/*"
+  },
+  "files": ["src", "assets"],
+  "scripts": {
+    "dev": "python3 -m http.server 4173"
+  }
+}

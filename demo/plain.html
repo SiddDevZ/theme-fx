@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>theme-fx on a plain page</title>
+<style>
+  :root { --bg: #fffdf8; --ink: #1c1a17; --soft: #6d675d; }
+  .dark { --bg: #10131a; --ink: #eef1f6; --soft: #98a1b0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 Georgia, serif; }
+  main { max-width: 640px; margin: 90px auto; padding: 0 24px; }
+  h1 { font-size: 44px; line-height: 1.1; margin: 0 0 18px; } p, li { color: var(--soft); } h2 { margin-top: 40px; }
+  #theme { position: fixed; right: 28px; top: 24px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--ink); cursor: pointer; }
+</style>
+<button id="theme" aria-label="Switch theme"></button>
+<main>
+  <h1>A page that knows nothing about the effects</h1>
+  <p>No framework, no build step, its own fonts and its own two colours. If an effect works here it works on a real site.</p>
+  <h2>What it checks</h2>
+  <ul><li>The dark colour is read from the page</li><li>Words are found and torn off</li><li>The button can be anywhere</li></ul>
+  <p>Scroll, resize, click twice in a row, or press and let go outside the button. It should always end on one theme and leave nothing behind.</p>
+  <h2>More words</h2>
+  <p>The quick brown fox jumps over the lazy dog, then has a rest, because it is late and there is no hurry at all.</p>
+</main>
+<script type="module">
+  import { themeSwitch } from "../src/index.js";
+  const name = new URLSearchParams(location.search).get("fx") || "venom";
+  const { default: effect } = await import(`../src/${name}.js`);
+  window.fx = themeSwitch("#theme", { effect });
+  await effect.warm?.();
+  document.body.dataset.ready = 1;
+</script>
+</html>
