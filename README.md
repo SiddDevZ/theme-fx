@@ -2,6 +2,8 @@
 
 Dark mode switches that go way too far.
 
+![Black goo tearing the words off a web page](.github/venom.jpg)
+
 | | |
 |---|---|
 | **Venom** | Black goo bursts out of your theme button, grabs the words off the page and eats them. Dark mode was underneath. |
