@@ -55,8 +55,6 @@
   <ol>
     <li><button class="fx" data-fx="venom"><b>Venom</b><span>Grabs the words off your page and eats them.</span></button></li>
     <li><button class="fx" data-fx="cat"><b>Cat</b><span>Walks past. Takes its time. Very happy about it.</span></button></li>
-    <li><button class="fx" data-fx="rip"><b>Rip</b><span>Your page is cloth. Something behind it wants out.</span></button></li>
-    <li><button class="fx" data-fx="popcorn"><b>Popcorn</b><span>Popcorn for light, blackberries for dark.</span></button></li>
   </ol>
   <section>
     <h2>Put one on your site</h2>
@@ -75,7 +73,7 @@ themeSwitch("#theme", { effect: venom });</code></pre>
 <footer><span>Free, MIT licence</span><a href="https://x.com/buildwithsid">@buildwithsid</a></footer>
 <script type="module">
   import { themeSwitch } from "./src/index.js";
-  const all = Object.fromEntries(await Promise.all(["venom", "cat", "rip", "popcorn"].map(async (id) => [id, (await import(`./src/${id}.js`)).default])));
+  const all = Object.fromEntries(await Promise.all(["venom", "cat"].map(async (id) => [id, (await import(`./src/${id}.js`)).default])));
   const fx = themeSwitch("#theme, .fx", { effect: all.venom });
   let on = "venom";
   const pick = (e) => {

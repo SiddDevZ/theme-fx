@@ -6,8 +6,6 @@ Dark mode switches that go way too far.
 |---|---|
 | **Venom** | Black goo bursts out of your theme button, grabs the words off the page and eats them. Dark mode was underneath. |
 | **Cat** | A very happy cat walks past the camera. The black one brings dark mode, the white one brings light. |
-| **Rip** | Your page is cloth, and something behind it wants out. |
-| **Popcorn** | Real popcorn floods the page and falls away. Blackberries for dark mode. |
 
 They work on the page you already have: your words, your fonts, your colours. No dependencies.
 
@@ -23,7 +21,7 @@ npm install github:SiddDevZ/theme-fx
 
 ```js
 import { themeSwitch } from "theme-fx";
-import venom from "theme-fx/venom"; // or cat, rip, popcorn
+import venom from "theme-fx/venom"; // or theme-fx/cat
 
 themeSwitch("#theme", { effect: venom });
 ```
@@ -89,12 +87,12 @@ export function ThemeButton() {
 ## Good to know
 
 - It needs WebGL2. Without it, and for people who ask for reduced motion, the theme just switches.
-- Venom and Rip take a picture of your page first. Images and fonts from another domain only show up in it if that domain allows it (CORS). For Google Fonts, add `crossorigin` to the `<link>`.
+- Venom takes a picture of your page first. Images and fonts from another domain only show up in it if that domain allows it (CORS). For Google Fonts, add `crossorigin` to the `<link>`.
 - Click again while Venom is running and it turns round.
 - Want to make your own? An effect is one small object, see [src/README.md](src/README.md).
 
 ## Licence
 
-MIT. The cats were made with an image model. Where the food photos come from is in [assets/popcorn-sources.md](assets/popcorn-sources.md).
+MIT. The cats were made with an image model.
 
 Made by [@buildwithsid](https://x.com/buildwithsid)
