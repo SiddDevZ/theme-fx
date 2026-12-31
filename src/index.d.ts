@@ -12,6 +12,8 @@ export interface Options {
   effect?: Effect;
   /** where it bursts out, the button by default */
   from?: Place | null;
+  /** 1 is normal, 0.5 takes twice as long, 2 is twice as fast */
+  speed?: number;
   attribute?: "class" | "data-theme" | (string & {});
   /** change the theme yourself */
   flip?: (dark: boolean) => void;

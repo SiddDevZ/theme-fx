@@ -1,9 +1,12 @@
 // what the effects need to know about the site they run on
-const site = { button: null, attribute: "class", from: null };
+const site = { button: null, attribute: "class", from: null, speed: 1 };
 
 export function setSite(options) {
   Object.assign(site, options);
 }
+
+// 1 is how an effect was meant, 0.5 takes twice as long
+export const speed = () => Math.min(4, Math.max(0.1, Number(site.speed) || 1));
 
 export function paintTheme(root, dark) {
   if (site.attribute === "class") {

@@ -1,7 +1,7 @@
 import { clamp, lerp, noise } from "./gl.js";
 import { capturePage, warmCapture } from "./capture.js";
 import { rng } from "./live.js";
-import { ground, isDark, origin, pressed, seenButton } from "./page.js";
+import { ground, isDark, origin, pressed, seenButton, speed } from "./page.js";
 import { pieces } from "./words.js";
 import { RAYS, bend, blob, clear, fit, paint, patch, point, stage, strip } from "./venom-gl.js";
 
@@ -14,6 +14,9 @@ import { RAYS, bend, blob, clear, fit, paint, patch, point, stage, strip } from 
 const TAU = Math.PI * 2;
 let ink = [0.03, 0.03, 0.035];
 const WAKE = 0.045;
+// how fast the story runs. the limbs keep more of their own speed, so it takes its time but still snaps
+const TEMPO = 0.5;
+const SNAP = 0.78;
 
 // ---- pictures of the page in both themes, taken when nothing is happening ----
 
@@ -242,7 +245,7 @@ function frame(s, me, t) {
   me.last = t;
   const { D } = me.body;
   const steps = Math.max(1, Math.round(dt / 0.0042));
-  for (let i = 0; i < steps; i++) move(me, dt / steps);
+  for (let i = 0; i < steps; i++) move(me, (dt / steps) * SNAP * speed());
   if (!me.peek) {
     if (me.T >= D && me.dir > 0) return void finish(me, me.toDark);
     if (me.T <= 0.004 && me.dir < 0) return void finish(me, !me.toDark);
@@ -257,7 +260,7 @@ function move(me, dt) {
   const { D, grabs, lunges, limbs, rim, dirs, stops } = body;
   me.sec += dt;
   me.pace += ((me.dir > 0 ? 0.88 : -1) - me.pace) * (1 - Math.exp(-dt / (me.sec < 0.02 ? 0.001 : 0.035)));
-  let step = me.pace * dt;
+  let step = (me.pace * dt * TEMPO) / SNAP;
   // a hit stops the world for two frames
   if (me.stop > 0) {
     me.stop -= dt;

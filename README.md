@@ -90,6 +90,7 @@ export function ThemeButton() {
 |---|---|
 | `effect` | the effect to play |
 | `from` | where it bursts out: `"top right"`, `"top left"`, `"bottom right"`, `"bottom left"`, `"center"`, `[x, y]`, an element or a selector. Your button by default |
+| `speed` | `1` is normal, `0.5` takes twice as long, `2` is twice as fast |
 | `attribute` | `"class"` (default) uses `.dark`. `"data-theme"` sets `data-theme="dark"` |
 | `flip` | change the theme yourself: `(dark) => {}` |
 

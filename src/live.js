@@ -1,4 +1,5 @@
 import { program, clamp } from "./gl.js";
+import { speed } from "./page.js";
 
 // effects that play over the real page: the art covers the screen, the theme flips under it, the art leaves.
 // everything is on the gpu before the click, so the first frame after it already moves
@@ -215,7 +216,7 @@ async function playLive(fx, { toDark, origin, flip }) {
       const tick = (now) => {
         try {
           // a slow frame stretches time instead of skipping part of the show
-          t += last === null ? 8 : clamp(now - last, 0, 34);
+          t += (last === null ? 8 : clamp(now - last, 0, 34)) * speed();
           last = now;
           const p = Math.min(1, t / fx.ms);
           gl.clearColor(0, 0, 0, 0);

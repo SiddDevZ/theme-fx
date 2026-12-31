@@ -11,11 +11,12 @@ const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
  * button      element or selector
  * effect      one of the effects in this package
  * from        where it bursts out: "top right", "bottom left", "center", [x, y], an element or a selector. the button by default
+ * speed       1 is normal, 0.5 takes twice as long, 2 is twice as fast
  * attribute   "class" puts .dark on <html>, "data-theme" sets data-theme="dark"
  * flip        change the theme yourself, for example (dark) => setTheme(dark ? "dark" : "light")
  */
-export function themeSwitch(button, { effect, from = null, attribute = "class", flip } = {}) {
-  setSite({ button, attribute, from });
+export function themeSwitch(button, { effect, from = null, speed = 1, attribute = "class", flip } = {}) {
+  setSite({ button, attribute, from, speed });
   let current = effect;
   let running = false;
 
